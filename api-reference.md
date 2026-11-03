@@ -1,6 +1,6 @@
 # Reference
 
-> Source: [SwaggerPetstoreOpenApi30Client](src/client.ts)
+> Source: [SwaggerPetstoreOpenApi3100Client](src/client.ts)
 
 ## PetApi
 
@@ -93,7 +93,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Pet, PetApi.AddPetError&gt;</code>, with `result.value` of type <code>[Pet](src/models/pet.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[SwaggerPetstoreOpenApi30Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -181,7 +181,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;undefined, PetApi.DeletePetError&gt;</code>, with `result.value` of type <code>undefined</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[SwaggerPetstoreOpenApi30Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -192,7 +192,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>findPetsByStatus(request: PetApi.FindPetsByStatusRequest, options?: RequestOptions): ApiPromise&lt;Pet[], PetApi.FindPetsByStatusError&gt;</code></summary>
+<summary><code>findPetsByStatus(request?: PetApi.FindPetsByStatusRequest, options?: RequestOptions): ApiPromise&lt;Pet[], PetApi.FindPetsByStatusError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -269,7 +269,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Pet[], PetApi.FindPetsByStatusError&gt;</code>, with `result.value` of type <code>[Pet](src/models/pet.ts)[]</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[SwaggerPetstoreOpenApi30Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -280,7 +280,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>findPetsByTags(request: PetApi.FindPetsByTagsRequest, options?: RequestOptions): ApiPromise&lt;Pet[], PetApi.FindPetsByTagsError&gt;</code></summary>
+<summary><code>findPetsByTags(request?: PetApi.FindPetsByTagsRequest, options?: RequestOptions): ApiPromise&lt;Pet[], PetApi.FindPetsByTagsError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -357,7 +357,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Pet[], PetApi.FindPetsByTagsError&gt;</code>, with `result.value` of type <code>[Pet](src/models/pet.ts)[]</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[SwaggerPetstoreOpenApi30Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -445,7 +445,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Pet, PetApi.GetPetByIdError&gt;</code>, with `result.value` of type <code>[Pet](src/models/pet.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[SwaggerPetstoreOpenApi30Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -546,7 +546,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Pet, PetApi.UpdatePetError&gt;</code>, with `result.value` of type <code>[Pet](src/models/pet.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[SwaggerPetstoreOpenApi30Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -636,7 +636,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Pet, PetApi.UpdatePetWithFormError&gt;</code>, with `result.value` of type <code>[Pet](src/models/pet.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[SwaggerPetstoreOpenApi30Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -726,7 +726,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiResponse, PetApi.UploadFileError&gt;</code>, with `result.value` of type <code>[ApiResponse](src/models/api-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[SwaggerPetstoreOpenApi30Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -739,6 +739,82 @@ if (result.ok) {
 ## Store
 
 > Source: [Store](src/resources/store.ts)
+
+<details>
+<summary><code>archivedOrders(options?: RequestOptions): ApiPromise&lt;Order[], ApiError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Returns orders that have been archived by the store
+
+</dd>
+</dl>
+
+### Direct Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.store.archivedOrders();
+  // TODO: Handle 'response' of type Order[]
+} catch (err) {
+  // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
+}
+```
+
+</dd>
+</dl>
+
+### Usage as ApiResult
+
+<dl>
+<dd>
+
+```ts
+const result = await client.store.archivedOrders().asApiResult();
+// TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
+if (result.ok) {
+  // TODO: Use 'result.value' of type Order[]
+} else {
+  // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
+}
+```
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**Direct**: `await client.store.archivedOrders()`
+
+- **OnSuccess**: <code>[Order](src/models/order.ts)[]</code>
+- **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
+
+**As ApiResult**: `await client.store.archivedOrders().asApiResult()`
+
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Order[], ApiError&gt;</code>, with `result.value` of type <code>[Order](src/models/order.ts)[]</code>
+- **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
+
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
 
 <details>
 <summary><code>deleteOrder(request: Store.DeleteOrderRequest, options?: RequestOptions): ApiPromise&lt;undefined, Store.DeleteOrderError&gt;</code></summary>
@@ -817,7 +893,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;undefined, Store.DeleteOrderError&gt;</code>, with `result.value` of type <code>undefined</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[SwaggerPetstoreOpenApi30Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -828,7 +904,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>getInventory(options?: RequestOptions): ApiPromise&lt;Record&lt;string, number&gt;, Store.GetInventoryError&gt;</code></summary>
+<summary><code>getInventory(options?: RequestOptions): ApiPromise&lt;Record&lt;string, number&gt;, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -853,7 +929,7 @@ try {
   const response = await client.store.getInventory();
   // TODO: Handle 'response' of type Record<string, number>
 } catch (err) {
-  // TODO: Handle 'err' of type Store.GetInventoryError, discriminated with 'err.payload.kind'
+  // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
 ```
 
@@ -871,7 +947,7 @@ const result = await client.store.getInventory().asApiResult();
 if (result.ok) {
   // TODO: Use 'result.value' of type Record<string, number>
 } else {
-  // TODO: Handle 'result', discriminated with 'result.payload.kind'
+  // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
 ```
 
@@ -886,14 +962,14 @@ if (result.ok) {
 **Direct**: `await client.store.getInventory()`
 
 - **OnSuccess**: <code>Record&lt;string, number&gt;</code>
-- **OnError**: throws <code>[Store.GetInventoryError](src/resources/store.ts)</code>, with `err.payload` discriminated on `kind`
+- **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.store.getInventory().asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Record&lt;string, number&gt;, Store.GetInventoryError&gt;</code>, with `result.value` of type <code>Record&lt;string, number&gt;</code>
-- **OnError**: `result.payload` discriminated on `kind`, with `result.message`
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Record&lt;string, number&gt;, ApiError&gt;</code>, with `result.value` of type <code>Record&lt;string, number&gt;</code>
+- **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
-**Thrown**: <code>[SwaggerPetstoreOpenApi30Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -981,7 +1057,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Order, Store.GetOrderByIdError&gt;</code>, with `result.value` of type <code>[Order](src/models/order.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[SwaggerPetstoreOpenApi30Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -992,7 +1068,159 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>placeOrder(request: Store.PlaceOrderRequest, options?: RequestOptions): ApiPromise&lt;Order, Store.PlaceOrderError&gt;</code></summary>
+<summary><code>getStoreAnnouncements(options?: RequestOptions): ApiPromise&lt;StoreAnnouncement, ApiError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Returns the latest announcements published by the store
+
+</dd>
+</dl>
+
+### Direct Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.store.getStoreAnnouncements();
+  // TODO: Handle 'response' of type StoreAnnouncement
+} catch (err) {
+  // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
+}
+```
+
+</dd>
+</dl>
+
+### Usage as ApiResult
+
+<dl>
+<dd>
+
+```ts
+const result = await client.store.getStoreAnnouncements().asApiResult();
+// TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
+if (result.ok) {
+  // TODO: Use 'result.value' of type StoreAnnouncement
+} else {
+  // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
+}
+```
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**Direct**: `await client.store.getStoreAnnouncements()`
+
+- **OnSuccess**: <code>[StoreAnnouncement](src/models/store-announcement.ts)</code>
+- **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
+
+**As ApiResult**: `await client.store.getStoreAnnouncements().asApiResult()`
+
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;StoreAnnouncement, ApiError&gt;</code>, with `result.value` of type <code>[StoreAnnouncement](src/models/store-announcement.ts)</code>
+- **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
+
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>getStoreStatus(options?: RequestOptions): ApiPromise&lt;StoreStatus, ApiError&gt;</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Returns the current operational status of the store
+
+</dd>
+</dl>
+
+### Direct Usage
+
+<dl>
+<dd>
+
+```ts
+try {
+  const response = await client.store.getStoreStatus();
+  // TODO: Handle 'response' of type StoreStatus
+} catch (err) {
+  // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
+}
+```
+
+</dd>
+</dl>
+
+### Usage as ApiResult
+
+<dl>
+<dd>
+
+```ts
+const result = await client.store.getStoreStatus().asApiResult();
+// TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
+if (result.ok) {
+  // TODO: Use 'result.value' of type StoreStatus
+} else {
+  // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
+}
+```
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**Direct**: `await client.store.getStoreStatus()`
+
+- **OnSuccess**: <code>[StoreStatus](src/models/store-status.ts)</code>
+- **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
+
+**As ApiResult**: `await client.store.getStoreStatus().asApiResult()`
+
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;StoreStatus, ApiError&gt;</code>, with `result.value` of type <code>[StoreStatus](src/models/store-status.ts)</code>
+- **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
+
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>placeOrder(request?: Store.PlaceOrderRequest, options?: RequestOptions): ApiPromise&lt;Order, Store.PlaceOrderError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1074,7 +1302,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Order, Store.PlaceOrderError&gt;</code>, with `result.value` of type <code>[Order](src/models/order.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[SwaggerPetstoreOpenApi30Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -1089,7 +1317,7 @@ if (result.ok) {
 > Source: [UserApi](src/resources/user-api.ts)
 
 <details>
-<summary><code>createUser(request: UserApi.CreateUserRequest, options?: RequestOptions): ApiPromise&lt;User, UserApi.CreateUserError&gt;</code></summary>
+<summary><code>createUser(request?: UserApi.CreateUserRequest, options?: RequestOptions): ApiPromise&lt;User, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1123,7 +1351,7 @@ try {
   });
   // TODO: Handle 'response' of type User
 } catch (err) {
-  // TODO: Handle 'err' of type UserApi.CreateUserError, discriminated with 'err.payload.kind'
+  // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
 ```
 
@@ -1150,7 +1378,7 @@ const result = await client.userApi.createUser({
 if (result.ok) {
   // TODO: Use 'result.value' of type User
 } else {
-  // TODO: Handle 'result', discriminated with 'result.payload.kind'
+  // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
 ```
 
@@ -1184,14 +1412,14 @@ if (result.ok) {
 **Direct**: `await client.userApi.createUser(request)`
 
 - **OnSuccess**: <code>[User](src/models/user.ts)</code>
-- **OnError**: throws <code>[UserApi.CreateUserError](src/resources/user-api.ts)</code>, with `err.payload` discriminated on `kind`
+- **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.userApi.createUser(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;User, UserApi.CreateUserError&gt;</code>, with `result.value` of type <code>[User](src/models/user.ts)</code>
-- **OnError**: `result.payload` discriminated on `kind`, with `result.message`
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;User, ApiError&gt;</code>, with `result.value` of type <code>[User](src/models/user.ts)</code>
+- **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
-**Thrown**: <code>[SwaggerPetstoreOpenApi30Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -1202,7 +1430,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>createUsersWithListInput(request: UserApi.CreateUsersWithListInputRequest, options?: RequestOptions): ApiPromise&lt;User, UserApi.CreateUsersWithListInputError&gt;</code></summary>
+<summary><code>createUsersWithListInput(request?: UserApi.CreateUsersWithListInputRequest, options?: RequestOptions): ApiPromise&lt;User, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1227,7 +1455,7 @@ try {
   const response = await client.userApi.createUsersWithListInput();
   // TODO: Handle 'response' of type User
 } catch (err) {
-  // TODO: Handle 'err' of type UserApi.CreateUsersWithListInputError, discriminated with 'err.payload.kind'
+  // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
 ```
 
@@ -1245,7 +1473,7 @@ const result = await client.userApi.createUsersWithListInput().asApiResult();
 if (result.ok) {
   // TODO: Use 'result.value' of type User
 } else {
-  // TODO: Handle 'result', discriminated with 'result.payload.kind'
+  // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
 ```
 
@@ -1272,14 +1500,14 @@ if (result.ok) {
 **Direct**: `await client.userApi.createUsersWithListInput(request)`
 
 - **OnSuccess**: <code>[User](src/models/user.ts)</code>
-- **OnError**: throws <code>[UserApi.CreateUsersWithListInputError](src/resources/user-api.ts)</code>, with `err.payload` discriminated on `kind`
+- **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.userApi.createUsersWithListInput(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;User, UserApi.CreateUsersWithListInputError&gt;</code>, with `result.value` of type <code>[User](src/models/user.ts)</code>
-- **OnError**: `result.payload` discriminated on `kind`, with `result.message`
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;User, ApiError&gt;</code>, with `result.value` of type <code>[User](src/models/user.ts)</code>
+- **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
-**Thrown**: <code>[SwaggerPetstoreOpenApi30Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -1312,7 +1540,7 @@ This can only be done by the logged in user.
 
 ```ts
 try {
-  await client.userApi.deleteUser({ usersname: "some example string" });
+  await client.userApi.deleteUser({ currentUsername: "some example string" });
 } catch (err) {
   // TODO: Handle 'err' of type UserApi.DeleteUserError, discriminated with 'err.payload.kind'
 }
@@ -1327,7 +1555,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.userApi.deleteUser({ usersname: "some example string" }).asApiResult();
+const result = await client.userApi.deleteUser({ currentUsername: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
@@ -1346,7 +1574,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>usersname</code> | <code>string</code> | The username that needs to be processed |
+| <code>currentUsername</code> | <code>string</code> | The username that needs to be processed |
 
 </dd>
 </dl>
@@ -1366,7 +1594,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;undefined, UserApi.DeleteUserError&gt;</code>, with `result.value` of type <code>undefined</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[SwaggerPetstoreOpenApi30Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -1399,7 +1627,7 @@ Get user detail based on username.
 
 ```ts
 try {
-  const response = await client.userApi.getUserByName({ usersname: "some example string" });
+  const response = await client.userApi.getUserByName({ currentUsername: "some example string" });
   // TODO: Handle 'response' of type User
 } catch (err) {
   // TODO: Handle 'err' of type UserApi.GetUserByNameError, discriminated with 'err.payload.kind'
@@ -1415,7 +1643,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.userApi.getUserByName({ usersname: "some example string" }).asApiResult();
+const result = await client.userApi.getUserByName({ currentUsername: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type User
@@ -1434,7 +1662,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>usersname</code> | <code>string</code> | The username that needs to be processed |
+| <code>currentUsername</code> | <code>string</code> | The username that needs to be processed |
 
 </dd>
 </dl>
@@ -1454,7 +1682,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;User, UserApi.GetUserByNameError&gt;</code>, with `result.value` of type <code>[User](src/models/user.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[SwaggerPetstoreOpenApi30Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -1465,7 +1693,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>loginUser(request: UserApi.LoginUserRequest, options?: RequestOptions): ApiPromise&lt;undefined, UserApi.LoginUserError&gt;</code></summary>
+<summary><code>loginUser(request?: UserApi.LoginUserRequest, options?: RequestOptions): ApiPromise&lt;undefined, UserApi.LoginUserError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1542,7 +1770,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;undefined, UserApi.LoginUserError&gt;</code>, with `result.value` of type <code>undefined</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[SwaggerPetstoreOpenApi30Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -1553,7 +1781,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>logoutUser(options?: RequestOptions): ApiPromise&lt;undefined, UserApi.LogoutUserError&gt;</code></summary>
+<summary><code>logoutUser(options?: RequestOptions): ApiPromise&lt;undefined, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1577,7 +1805,7 @@ Log user out of the system.
 try {
   await client.userApi.logoutUser();
 } catch (err) {
-  // TODO: Handle 'err' of type UserApi.LogoutUserError, discriminated with 'err.payload.kind'
+  // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
 ```
 
@@ -1595,7 +1823,7 @@ const result = await client.userApi.logoutUser().asApiResult();
 if (result.ok) {
   // TODO: The call succeeded and resolves to no body
 } else {
-  // TODO: Handle 'result', discriminated with 'result.payload.kind'
+  // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
 ```
 
@@ -1610,14 +1838,14 @@ if (result.ok) {
 **Direct**: `await client.userApi.logoutUser()`
 
 - **OnSuccess**: <code>undefined</code>
-- **OnError**: throws <code>[UserApi.LogoutUserError](src/resources/user-api.ts)</code>, with `err.payload` discriminated on `kind`
+- **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.userApi.logoutUser().asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;undefined, UserApi.LogoutUserError&gt;</code>, with `result.value` of type <code>undefined</code>
-- **OnError**: `result.payload` discriminated on `kind`, with `result.message`
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;undefined, ApiError&gt;</code>, with `result.value` of type <code>undefined</code>
+- **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
-**Thrown**: <code>[SwaggerPetstoreOpenApi30Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>
@@ -1651,7 +1879,7 @@ This can only be done by the logged in user.
 ```ts
 try {
   await client.userApi.updateUser({
-    usersname: "some example string",
+    currentUsername: "some example string",
     id: 10,
     username: "theUser",
     firstName: "John",
@@ -1676,7 +1904,7 @@ try {
 
 ```ts
 const result = await client.userApi.updateUser({
-  usersname: "some example string",
+  currentUsername: "some example string",
   id: 10,
   username: "theUser",
   firstName: "John",
@@ -1704,7 +1932,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>usersname</code> | <code>string</code> | The username that needs to be processed |
+| <code>currentUsername</code> | <code>string</code> | The username that needs to be processed |
 | <code>id?</code> | <code>number</code> | - |
 | <code>username?</code> | <code>string</code> | - |
 | <code>firstName?</code> | <code>string</code> | - |
@@ -1732,7 +1960,7 @@ if (result.ok) {
 - **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;undefined, UserApi.UpdateUserError&gt;</code>, with `result.value` of type <code>undefined</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
-**Thrown**: <code>[SwaggerPetstoreOpenApi30Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
+**Thrown**: <code>[SwaggerPetstoreOpenApi3100Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
 
 </dd>
 </dl>

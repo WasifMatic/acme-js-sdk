@@ -1,150 +1,219 @@
-import type { ApiRequest, RequestOptions, RawClientOptions } from "./api-request.js";
-import { AuthError, CoreError, ConnectionError, DecodeError, EncodeError } from "./errors.js";
-import { decodeErrorPayload, type AnyApiError, type ResponseHandler } from "./api-error.js";
-import { decodeResponse } from "./response-decoder.js";
+import type { ApiRequest, HttpMethod, RequestOptions, RawClientOptions } from "./api-request.js";
+import { CoreError, ConnectionError, TimeoutError } from "./errors.js";
+import type { ApiError } from "./api-error.js";
+import { ResponseReader, type ResponseHandler } from "./response-decoder.js";
 import { ApiPromise, type RequestOutcome } from "./api-promise.js";
-import { buildBody, type BodyContent } from "./request-body.js";
-import { startDeadline } from "./deadline.js";
-import { applyQuery, resolveUri, templateUri } from "./url.js";
-import { buildHeaders } from "./headers.js";
-import { queryString } from "./params.js";
-import * as s from "./validation/index.js";
-import { SchemaError } from "./validation/schema-error.js";
+import { Pageable } from "./pagination/pageable.js";
+import type { PagingState } from "./pagination/states/paging-state.js";
+import { buildBody } from "./request-body.js";
+import { RetryPolicy } from "./retry.js";
+import { UrlBuilder } from "./url.js";
+import { HeadersBuilder } from "./headers.js";
+import { HttpLogger } from "./http-logger.js";
+import { authenticateRequest } from "./auth/schemes.js";
 
 export class RawClient {
   readonly #config: RawClientOptions;
+  readonly #urlBuilder: UrlBuilder;
+  readonly #headersBuilder: HeadersBuilder;
+  readonly #responseReader: ResponseReader;
 
   constructor(config: RawClientOptions) {
     this.#config = config;
+    this.#urlBuilder = new UrlBuilder(config);
+    this.#headersBuilder = new HeadersBuilder(config);
+    this.#responseReader = new ResponseReader(config);
   }
 
-  execute<T, E extends AnyApiError>(
+  execute<T, E extends ApiError>(
     apiRequest: ApiRequest,
     responseHandler: ResponseHandler<T, E>,
     options?: RequestOptions,
   ): ApiPromise<T, E> {
-    return new ApiPromise<T, E>(this.#dispatch<T, E>(apiRequest, responseHandler, options?.signal));
+    return new ApiPromise(this.#dispatch(apiRequest, responseHandler, options));
   }
 
-  async #dispatch<T, E extends AnyApiError>(
+  paginate<TRequest, TPage, TItem, E extends ApiError, TState extends PagingState<TPage, TState>>(
+    request: TRequest,
+    state: TState,
+    buildRequest: (request: TRequest, state: TState) => ApiRequest,
+    responseHandler: ResponseHandler<TPage, E>,
+    itemsSelector: (page: TPage) => readonly TItem[] | null | undefined,
+    options?: RequestOptions,
+  ): Pageable<TPage, TItem, E> {
+    const requestSnapshot = { ...request };
+    const dispatch = (apiRequest: ApiRequest): Promise<RequestOutcome<TPage, E>> =>
+      this.#dispatch(apiRequest, responseHandler, options);
+
+    return new Pageable(async function* () {
+      let current = state;
+      while (true) {
+        const outcome = await dispatch(buildRequest(requestSnapshot, current));
+        yield outcome;
+        if (!outcome.ok) return;
+        const itemCount = itemsSelector(outcome.data)?.length ?? 0;
+        const next = current.next(outcome.data, outcome.headers, itemCount, outcome.uri);
+        if (next === null) return;
+        current = next;
+      }
+    }, itemsSelector);
+  }
+
+  async #dispatch<T, E extends ApiError>(
     apiRequest: ApiRequest,
     responseHandler: ResponseHandler<T, E>,
-    callerSignal: AbortSignal | undefined,
+    options: RequestOptions | undefined,
   ): Promise<RequestOutcome<T, E>> {
-    let uri = templateUri(apiRequest.url);
-    const deadline = startDeadline(this.#config.timeout, callerSignal, apiRequest.method, () => uri);
+    const startedAt = Date.now();
+    const callerSignal = options?.signal ?? neverAbortedSignal();
+    const uploadController = new AbortController();
+    const streamRequestController = new AbortController();
+    const abortStreamRequest = (): void => streamRequestController.abort();
 
-    let url: URL;
-    let body: BodyContent;
-    let headers: Headers;
-    try {
-      url = resolveUri(apiRequest.url, apiRequest.pathParams, this.#config.defaultPathParams);
-      uri = url.href;
-      applyQuery(url, apiRequest.query, this.#config.defaultQuery);
-      body = buildBody(apiRequest.body, deadline.signal);
-      headers = buildHeaders([
-        [
-          { name: "content-type", value: body.contentType, schema: s.optional(s.string()) },
-          { name: "content-disposition", value: body.contentDisposition, schema: s.optional(s.string()) },
-        ],
-        this.#config.defaultHeaders,
-        apiRequest.headers,
-      ]);
-    } catch (err) {
-      deadline.settle();
-      if (err instanceof CoreError) throw err;
-      if (deadline.signal.aborted) throw deadline.signal.reason;
-      if (err instanceof SchemaError) {
-        throw new EncodeError(`${apiRequest.method} ${uri} failed: Request value could not be encoded.`, {
-          cause: err,
-          method: apiRequest.method,
-          uri,
-        });
-      }
-      throw err;
-    }
+    const url = this.#urlBuilder.build(apiRequest);
+    const { uri } = url;
 
-    try {
-      const auth = await apiRequest.auth.resolve(deadline.signal);
-      if (auth.query !== undefined && auth.query.length > 0) {
-        url.search = queryString([auth.query], [...url.searchParams]);
-      }
-      buildHeaders([auth.headers], auth.cookies, headers);
-    } catch (err) {
-      deadline.settle();
-      if (err instanceof CoreError && err.kind !== "api" && err.kind !== "decode" && err.kind !== "encode")
-        throw err;
-      if (deadline.signal.aborted) throw deadline.signal.reason;
-      throw new AuthError(
-        `${apiRequest.method} ${uri} failed: ${
-          err instanceof Error && err.message !== "" ? err.message : "A credential could not be obtained."
-        }`,
-        { cause: err, method: apiRequest.method, uri },
-      );
-    }
+    const body = buildBody(
+      apiRequest.method,
+      uri,
+      apiRequest.body,
+      AbortSignal.any([callerSignal, uploadController.signal]),
+    );
 
-    let response: Response;
-    try {
-      response = await this.#config.fetch.call(undefined, url, {
-        method: apiRequest.method,
-        headers,
-        body: body.body,
-        signal: deadline.signal,
-        ...(body.streaming === true ? { duplex: "half", window: null, redirect: "error" } : {}),
-      });
-    } catch (err) {
-      deadline.settle();
-      if (err instanceof CoreError) throw err;
-      if (deadline.signal.aborted) throw deadline.signal.reason;
-      throw new ConnectionError(
-        `${apiRequest.method} ${uri} failed: ${
-          err instanceof Error && err.message !== "" ? err.message : "Connection error."
-        }`,
-        { cause: err, method: apiRequest.method, uri },
-      );
-    }
-
-    if (response.status === 401) apiRequest.auth.invalidate?.();
-
-    const { status, headers: responseHeaders } = response;
-    try {
-      if (isSuccess(status)) {
-        const data = await decodeResponse(
-          responseHandler.success,
-          response,
+    const logger = new HttpLogger(
+      options?.logging,
+      this.#config.logging,
+      apiRequest.method,
+      url.withQuery([]),
+    );
+    const headers = this.#headersBuilder.build(apiRequest, uri, body);
+    const policy = new RetryPolicy(options?.retry, this.#config.retry);
+    const response = await policy.execute(
+      apiRequest.method,
+      callerSignal,
+      startedAt,
+      logger,
+      async (timeout) => {
+        const authenticated = await authenticateRequest(
           apiRequest.method,
-          uri,
-          deadline,
+          apiRequest.auth,
+          url,
+          headers,
+          callerSignal,
+          startedAt,
+          logger,
         );
-        return { ok: true, status, headers: responseHeaders, data };
-      }
 
-      const payload = await decodeErrorPayload(
+        const isStreaming = body.streaming === true;
+        const timeoutController = new AbortController();
+        const signal = AbortSignal.any([
+          callerSignal,
+          timeoutController.signal,
+          streamRequestController.signal,
+        ]);
+        if (isStreaming) {
+          timeoutController.signal.addEventListener(
+            "abort",
+            () => uploadController.abort(timeoutController.signal.reason),
+            { once: true },
+          );
+        }
+
+        const request = new Request(authenticated.url, {
+          method: apiRequest.method,
+          headers: authenticated.headers,
+          body: body.body,
+          signal,
+          ...(isStreaming ? { duplex: "half", window: null, redirect: "error" } : {}),
+        });
+        await logger.logRequest(request);
+
+        const timer = startTimeout(timeoutController, timeout, apiRequest.method, uri);
+        let response: Response;
+        try {
+          response = await this.#config.fetch.call(undefined, request);
+        } catch (err) {
+          if (err instanceof ConnectionError || err instanceof TimeoutError)
+            return { kind: "fault", error: err, isStreaming };
+          if (err instanceof CoreError) throw err;
+          if (signal.reason instanceof TimeoutError)
+            return { kind: "fault", error: signal.reason, isStreaming };
+          if (signal.aborted) throw signal.reason;
+          return {
+            kind: "fault",
+            error: new ConnectionError(
+              `${apiRequest.method} ${uri} failed: ${
+                err instanceof Error && err.message !== "" ? err.message : "Connection error."
+              }`,
+              { cause: err, method: apiRequest.method, uri },
+            ),
+            isStreaming,
+          };
+        } finally {
+          clearTimeout(timer);
+        }
+
+        const discard = (): void => {
+          void Promise.resolve(response.body?.cancel()).catch(() => {});
+        };
+        try {
+          logger.logResponse(response);
+        } catch (err) {
+          discard();
+          throw err;
+        }
+        if (response.status === 401) apiRequest.auth.invalidate?.();
+        return { kind: "response", response, isStreaming, discard };
+      },
+    );
+
+    if (isSuccess(response.status)) {
+      const data = await this.#responseReader.read(
+        responseHandler.success,
         response,
-        responseHandler.errorFactory.errors,
-        status,
         apiRequest.method,
         uri,
+        callerSignal,
+        abortStreamRequest,
       );
-      const error = new responseHandler.errorFactory({
-        status,
-        headers: responseHeaders,
-        method: apiRequest.method,
-        uri,
-        payload,
-      });
-
-      return { ok: false, status, headers: responseHeaders, error };
-    } catch (err) {
-      if (deadline.signal.aborted && err instanceof DecodeError && err.cause === deadline.signal.reason)
-        throw deadline.signal.reason;
-      throw err;
-    } finally {
-      deadline.settle();
+      return { ok: true, status: response.status, headers: response.headers, uri, data };
     }
+
+    const error = await this.#responseReader.readError(
+      responseHandler.errorFactory,
+      response,
+      apiRequest.method,
+      uri,
+      callerSignal,
+      abortStreamRequest,
+    );
+    return { ok: false, status: response.status, headers: response.headers, uri, error };
   }
 }
 
 function isSuccess(status: number): boolean {
   return status >= 200 && status <= 299;
+}
+
+function neverAbortedSignal(): AbortSignal {
+  return new AbortController().signal;
+}
+
+function startTimeout(
+  controller: AbortController,
+  timeoutMs: number,
+  method: HttpMethod,
+  uri: string,
+): ReturnType<typeof setTimeout> {
+  return setTimeout(
+    () =>
+      controller.abort(
+        new TimeoutError(`${method} ${uri} failed: Request timed out after ${timeoutMs}ms.`, {
+          method,
+          uri,
+          timeout: timeoutMs,
+        }),
+      ),
+    timeoutMs,
+  );
 }

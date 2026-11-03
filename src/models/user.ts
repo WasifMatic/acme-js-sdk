@@ -14,12 +14,12 @@ export type User = {
 };
 
 export const userSchema: Schema<User> = s.object<User>({
-  id: s.optional(s.number()),
+  id: s.optional(s.int()),
   username: s.optional(s.string()),
   firstName: s.optional(s.string()),
   lastName: s.optional(s.string()),
   email: s.optional(s.string()),
   password: s.optional(s.string()),
   phone: s.optional(s.string()),
-  userStatus: s.optional(s.number()),
+  userStatus: s.optional(s.int()),
 });

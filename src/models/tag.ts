@@ -7,6 +7,6 @@ export type Tag = {
 };
 
 export const tagSchema: Schema<Tag> = s.object<Tag>({
-  id: s.optional(s.number()),
+  id: s.optional(s.int()),
   name: s.optional(s.string()),
 });

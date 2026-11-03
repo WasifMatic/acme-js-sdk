@@ -11,7 +11,7 @@ import { PkceMethod } from "./credentials.js";
 import { base64, basicCredential, noneAuth } from "./schemes.js";
 import { CoreError } from "../errors.js";
 import { ApiError } from "../api-error.js";
-import { applyQuery, resolveUri } from "../url.js";
+import { buildQueryUrl, templateUri } from "../url.js";
 import * as s from "../validation/index.js";
 
 /**
@@ -41,7 +41,7 @@ export type OAuthToken = {
 export const oauthTokenSchema: Schema<OAuthToken> = s.object<OAuthToken>({
   accessToken: s.string(),
   tokenType: s.string(),
-  expiresIn: s.optional(s.number()),
+  expiresIn: s.optional(s.int()),
   scope: s.optional(s.string()),
   _keysMap: {
     accessToken: "access_token",
@@ -68,7 +68,7 @@ export type OAuthTokenRefreshable = OAuthToken & {
 export const oauthTokenRefreshableSchema: Schema<OAuthTokenRefreshable> = s.object<OAuthTokenRefreshable>({
   accessToken: s.string(),
   tokenType: s.string(),
-  expiresIn: s.optional(s.number()),
+  expiresIn: s.optional(s.int()),
   scope: s.optional(s.string()),
   refreshToken: s.optional(s.string()),
   _keysMap: {
@@ -86,6 +86,9 @@ export const oauthTokenRefreshableSchema: Schema<OAuthTokenRefreshable> = s.obje
  * The scheme owns caching, single-flight and expiry; a strategy owns only the exchange. Supply one
  * on {@link ClientOptions} to talk to a server whose token endpoint does not follow the built-in
  * shape; the SDK then never builds the request itself.
+ *
+ * `signal` is the one the call was given, or one that never aborts when it was given none.
+ * Nothing times a strategy you supply; the built-in ones time their own token request.
  */
 export type OAuth2TokenStrategy<TCredentials> = {
   getToken(credentials: TCredentials, signal: AbortSignal): Promise<OAuthToken>;
@@ -96,7 +99,8 @@ export type OAuth2TokenStrategy<TCredentials> = {
  *
  * @remarks
  * `tryRefreshToken` returns `null` rather than throwing when the refresh is rejected, which is what
- * makes "refresh failed, re-authorize" a normal path instead of an error path.
+ * makes "refresh failed, re-authorize" a normal path instead of an error path. Both methods get
+ * `signal` as {@link OAuth2TokenStrategy} does.
  */
 export type OAuth2RefreshableTokenStrategy<TCredentials> = {
   getToken(credentials: TCredentials, signal: AbortSignal): Promise<OAuthTokenRefreshable>;
@@ -112,7 +116,8 @@ export type OAuth2RefreshableTokenStrategy<TCredentials> = {
  *
  * @remarks
  * `"header"` sends them as `Authorization: Basic`; `"body"` sends them as form fields, the
- * `client_secret_post` style.
+ * `client_secret_post` style. A client with no secret is a public client: under either
+ * placement it sends only `client_id`, as a form field, and no `Authorization` header.
  */
 export type OAuth2CredentialPlacement = "header" | "body";
 
@@ -122,7 +127,7 @@ export function oauth2ClientCredentialsStrategy(config: {
   placement?: OAuth2CredentialPlacement;
 }): OAuth2TokenStrategy<OAuth2ClientCredentials> {
   return {
-    getToken(credentials, signal) {
+    getToken(credentials, signal: AbortSignal) {
       const placed = placeCredentials(
         config.placement ?? "header",
         credentials.clientId,
@@ -149,7 +154,7 @@ export function oauth2PasswordStrategy(config: {
   placement?: OAuth2CredentialPlacement;
 }): OAuth2TokenStrategy<OAuth2PasswordCredentials> {
   return {
-    getToken(credentials, signal) {
+    getToken(credentials, signal: AbortSignal) {
       const placed = placeCredentials(
         config.placement ?? "header",
         credentials.clientId,
@@ -184,7 +189,7 @@ export function oauth2AuthorizationCodeStrategy(config: {
     placeCredentials(config.placement ?? "header", credentials.clientId, credentials.clientSecret);
 
   return {
-    async getToken(credentials, signal) {
+    async getToken(credentials, signal: AbortSignal) {
       const method = credentials.pkce === undefined ? PkceMethod.S256 : credentials.pkce;
       if (method === null && (credentials.clientSecret === undefined || credentials.clientSecret === "")) {
         throw new Error(
@@ -193,8 +198,9 @@ export function oauth2AuthorizationCodeStrategy(config: {
       }
 
       const pkce = method === null ? undefined : await generatePkce(method);
-      const authorizationUri = resolveUri(config.authorizationUrl, undefined);
-      applyQuery(authorizationUri, authorizationFields(credentials, pkce), []);
+      const authorizationUri = buildQueryUrl(new URL(templateUri(config.authorizationUrl)), [
+        authorizationFields(credentials, pkce),
+      ]);
       const code = await promptForCode(credentials, authorizationUri.href, signal);
       const placed = placementOf(credentials);
 
@@ -215,14 +221,16 @@ export function oauth2AuthorizationCodeStrategy(config: {
       );
     },
 
-    async tryRefreshToken(credentials, refreshToken, signal) {
+    async tryRefreshToken(credentials, refreshToken, signal: AbortSignal) {
       const placed = placementOf(credentials);
       const outcome = await config.rawClient
-        .execute<OAuthTokenRefreshable, ApiError>(
+        .execute(
           {
             method: "POST",
-            url: config.tokenUrl,
+            urlTemplate: config.tokenUrl,
             auth: noneAuth,
+            pathParams: [],
+            query: [],
             headers: placed.headers,
             body: {
               kind: "formUrlEncoded",
@@ -256,12 +264,17 @@ function placeCredentials(
   clientId: string,
   clientSecret: string | undefined,
 ): { headers: Param[]; fields: StyledParam[] } {
+  const clientIdField: StyledParam = { name: "client_id", value: clientId, schema: s.string() };
+  if (clientSecret === undefined || clientSecret === "") {
+    return { headers: [], fields: [clientIdField] };
+  }
+
   if (placement === "header") {
     return {
       headers: [
         {
           name: "Authorization",
-          value: basicCredential(clientId, clientSecret ?? ""),
+          value: basicCredential(clientId, clientSecret),
           schema: s.string(),
         },
       ],
@@ -269,11 +282,10 @@ function placeCredentials(
     };
   }
 
-  const fields: StyledParam[] = [{ name: "client_id", value: clientId, schema: s.string() }];
-  if (clientSecret !== undefined) {
-    fields.push({ name: "client_secret", value: clientSecret, schema: s.string() });
-  }
-  return { headers: [], fields };
+  return {
+    headers: [],
+    fields: [clientIdField, { name: "client_secret", value: clientSecret, schema: s.string() }],
+  };
 }
 
 async function requestToken<T>(
@@ -283,13 +295,15 @@ async function requestToken<T>(
   fields: readonly StyledParam[],
   signal: AbortSignal,
 ): Promise<T> {
-  return config.rawClient.execute<T, ApiError>(
+  return config.rawClient.execute(
     {
       method: "POST",
-      url: config.tokenUrl,
+      urlTemplate: config.tokenUrl,
       auth: noneAuth,
-      headers: [...headers],
-      body: { kind: "formUrlEncoded", value: [...fields] },
+      pathParams: [],
+      query: [],
+      headers,
+      body: { kind: "formUrlEncoded", value: fields },
     },
     {
       success: { kind: "json", schema },

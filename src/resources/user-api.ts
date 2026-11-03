@@ -1,8 +1,9 @@
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import { noneAuth } from "../core/auth/schemes.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import { userSchema, type User } from "../models/user.js";
@@ -28,40 +29,38 @@ export class UserApi {
    *
    * @returns successful operation
    *
-   * @throws {@link UserApi.CreateUserError} when the API answers with an error status — narrow on
-   * `err.payload.kind`
+   * @throws {@link ApiError} when the API answers with an error status
    *
-   * @throws {@link SwaggerPetstoreOpenApi30Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
-  createUser(
-    request: UserApi.CreateUserRequest,
-    options?: RequestOptions,
-  ): ApiPromise<User, UserApi.CreateUserError> {
+  createUser(request: UserApi.CreateUserRequest = {}, options?: RequestOptions): ApiPromise<User, ApiError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        url: this.#servers.default("/user"),
+        urlTemplate: this.#servers.default("/user"),
         auth: noneAuth,
+        pathParams: [],
+        query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: {
           kind: "formUrlEncoded",
           value: [
-            { name: "id", value: request.id, schema: s.optional(s.number()) },
+            { name: "id", value: request.id, schema: s.optional(s.int()) },
             { name: "username", value: request.username, schema: s.optional(s.string()) },
             { name: "firstName", value: request.firstName, schema: s.optional(s.string()) },
             { name: "lastName", value: request.lastName, schema: s.optional(s.string()) },
             { name: "email", value: request.email, schema: s.optional(s.string()) },
             { name: "password", value: request.password, schema: s.optional(s.string()) },
             { name: "phone", value: request.phone, schema: s.optional(s.string()) },
-            { name: "userStatus", value: request.userStatus, schema: s.optional(s.number()) },
+            { name: "userStatus", value: request.userStatus, schema: s.optional(s.int()) },
           ],
         },
       },
       {
         success: { kind: "json", schema: userSchema },
-        errorFactory: UserApi.CreateUserError,
+        errorFactory: ApiError,
       },
       options,
     );
@@ -75,28 +74,29 @@ export class UserApi {
    *
    * @returns Successful operation
    *
-   * @throws {@link UserApi.CreateUsersWithListInputError} when the API answers with an error status
-   * — narrow on `err.payload.kind`
+   * @throws {@link ApiError} when the API answers with an error status
    *
-   * @throws {@link SwaggerPetstoreOpenApi30Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
   createUsersWithListInput(
-    request: UserApi.CreateUsersWithListInputRequest,
+    request: UserApi.CreateUsersWithListInputRequest = {},
     options?: RequestOptions,
-  ): ApiPromise<User, UserApi.CreateUsersWithListInputError> {
+  ): ApiPromise<User, ApiError> {
     return this.#rawClient.execute(
       {
         method: "POST",
-        url: this.#servers.default("/user/createWithList"),
+        urlTemplate: this.#servers.default("/user/createWithList"),
         auth: noneAuth,
+        pathParams: [],
+        query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "json", value: request.body, schema: s.optional(s.array(s.lazy(() => userSchema))) },
       },
       {
         success: { kind: "json", schema: userSchema },
-        errorFactory: UserApi.CreateUsersWithListInputError,
+        errorFactory: ApiError,
       },
       options,
     );
@@ -113,7 +113,7 @@ export class UserApi {
    * @throws {@link UserApi.DeleteUserError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi30Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -124,9 +124,10 @@ export class UserApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        url: this.#servers.default("/user/{usersname}"),
+        urlTemplate: this.#servers.default("/user/{usersname}"),
         auth: noneAuth,
-        pathParams: [{ name: "usersname", value: request.usersname, schema: s.string() }],
+        pathParams: [{ name: "usersname", value: request.currentUsername, schema: s.string() }],
+        query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: { kind: "empty" },
       },
@@ -149,7 +150,7 @@ export class UserApi {
    * @throws {@link UserApi.GetUserByNameError} when the API answers with an error status — narrow
    * on `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi30Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -160,9 +161,11 @@ export class UserApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/user/{usersname}"),
+        urlTemplate: this.#servers.default("/user/{usersname}"),
         auth: noneAuth,
-        pathParams: [{ name: "usersname", value: request.usersname, schema: s.string() }],
+        pathParams: [{ name: "usersname", value: request.currentUsername, schema: s.string() }],
+        query: [],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -184,23 +187,25 @@ export class UserApi {
    * @throws {@link UserApi.LoginUserError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi30Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
   loginUser(
-    request: UserApi.LoginUserRequest,
+    request: UserApi.LoginUserRequest = {},
     options?: RequestOptions,
   ): ApiPromise<undefined, UserApi.LoginUserError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/user/login"),
+        urlTemplate: this.#servers.default("/user/login"),
         auth: noneAuth,
+        pathParams: [],
         query: [
           { name: "username", value: request.username, schema: s.optional(s.string()) },
           { name: "password", value: request.password, schema: s.optional(s.string()) },
         ],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -219,24 +224,26 @@ export class UserApi {
    *
    * @returns successful operation
    *
-   * @throws {@link UserApi.LogoutUserError} when the API answers with an error status — narrow on
-   * `err.payload.kind`
+   * @throws {@link ApiError} when the API answers with an error status
    *
-   * @throws {@link SwaggerPetstoreOpenApi30Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
-  logoutUser(options?: RequestOptions): ApiPromise<undefined, UserApi.LogoutUserError> {
+  logoutUser(options?: RequestOptions): ApiPromise<undefined, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/user/logout"),
+        urlTemplate: this.#servers.default("/user/logout"),
         auth: noneAuth,
+        pathParams: [],
+        query: [],
+        headers: [],
         body: { kind: "empty" },
       },
       {
         success: { kind: "empty" },
-        errorFactory: UserApi.LogoutUserError,
+        errorFactory: ApiError,
       },
       options,
     );
@@ -253,7 +260,7 @@ export class UserApi {
    * @throws {@link UserApi.UpdateUserError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi30Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -264,21 +271,22 @@ export class UserApi {
     return this.#rawClient.execute(
       {
         method: "PUT",
-        url: this.#servers.default("/user/{usersname}"),
+        urlTemplate: this.#servers.default("/user/{usersname}"),
         auth: noneAuth,
-        pathParams: [{ name: "usersname", value: request.usersname, schema: s.string() }],
+        pathParams: [{ name: "usersname", value: request.currentUsername, schema: s.string() }],
+        query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: {
           kind: "formUrlEncoded",
           value: [
-            { name: "id", value: request.id, schema: s.optional(s.number()) },
+            { name: "id", value: request.id, schema: s.optional(s.int()) },
             { name: "username", value: request.username, schema: s.optional(s.string()) },
             { name: "firstName", value: request.firstName, schema: s.optional(s.string()) },
             { name: "lastName", value: request.lastName, schema: s.optional(s.string()) },
             { name: "email", value: request.email, schema: s.optional(s.string()) },
             { name: "password", value: request.password, schema: s.optional(s.string()) },
             { name: "phone", value: request.phone, schema: s.optional(s.string()) },
-            { name: "userStatus", value: request.userStatus, schema: s.optional(s.number()) },
+            { name: "userStatus", value: request.userStatus, schema: s.optional(s.int()) },
           ],
         },
       },
@@ -304,57 +312,35 @@ export namespace UserApi {
     userStatus?: number;
   };
 
-  export class CreateUserError extends ApiError {
-    declare readonly payload: ErrorPayload<Declared<"errorDefault", undefined>>;
-
-    static readonly errors: ErrorDecoders<CreateUserError> = [
-      { on: "default", kind: "errorDefault", decode: { kind: "empty" } },
-    ];
-  }
-
   export type CreateUsersWithListInputRequest = {
     body?: User[];
   };
 
-  export class CreateUsersWithListInputError extends ApiError {
-    declare readonly payload: ErrorPayload<Declared<"errorDefault", undefined>>;
-
-    static readonly errors: ErrorDecoders<CreateUsersWithListInputError> = [
-      { on: "default", kind: "errorDefault", decode: { kind: "empty" } },
-    ];
-  }
-
   export type DeleteUserRequest = {
     /** The username that needs to be processed */
-    usersname: string;
+    currentUsername: string;
   };
 
   export class DeleteUserError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"error400", undefined> | Declared<"error404", undefined> | Declared<"errorDefault", undefined>
-    >;
+    declare readonly payload: Declared<"error400", undefined> | Declared<"error404", undefined> | Undeclared;
 
     static readonly errors: ErrorDecoders<DeleteUserError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
       { on: 404, kind: "error404", decode: { kind: "empty" } },
-      { on: "default", kind: "errorDefault", decode: { kind: "empty" } },
     ];
   }
 
   export type GetUserByNameRequest = {
     /** The username that needs to be processed */
-    usersname: string;
+    currentUsername: string;
   };
 
   export class GetUserByNameError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"error400", undefined> | Declared<"error404", undefined> | Declared<"errorDefault", undefined>
-    >;
+    declare readonly payload: Declared<"error400", undefined> | Declared<"error404", undefined> | Undeclared;
 
     static readonly errors: ErrorDecoders<GetUserByNameError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
       { on: 404, kind: "error404", decode: { kind: "empty" } },
-      { on: "default", kind: "errorDefault", decode: { kind: "empty" } },
     ];
   }
 
@@ -366,27 +352,16 @@ export namespace UserApi {
   };
 
   export class LoginUserError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"error400", undefined> | Declared<"errorDefault", undefined>
-    >;
+    declare readonly payload: Declared<"error400", undefined> | Undeclared;
 
     static readonly errors: ErrorDecoders<LoginUserError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
-      { on: "default", kind: "errorDefault", decode: { kind: "empty" } },
-    ];
-  }
-
-  export class LogoutUserError extends ApiError {
-    declare readonly payload: ErrorPayload<Declared<"errorDefault", undefined>>;
-
-    static readonly errors: ErrorDecoders<LogoutUserError> = [
-      { on: "default", kind: "errorDefault", decode: { kind: "empty" } },
     ];
   }
 
   export type UpdateUserRequest = {
     /** The username that needs to be processed */
-    usersname: string;
+    currentUsername: string;
     id?: number;
     username?: string;
     firstName?: string;
@@ -399,14 +374,11 @@ export namespace UserApi {
   };
 
   export class UpdateUserError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"error400", undefined> | Declared<"error404", undefined> | Declared<"errorDefault", undefined>
-    >;
+    declare readonly payload: Declared<"error400", undefined> | Declared<"error404", undefined> | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdateUserError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
       { on: 404, kind: "error404", decode: { kind: "empty" } },
-      { on: "default", kind: "errorDefault", decode: { kind: "empty" } },
     ];
   }
 }

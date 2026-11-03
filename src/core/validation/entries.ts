@@ -13,6 +13,14 @@ export function defaulted<T>(entry: Entry<T, Encoded<T>>, value: T): ZodMiniType
   }) as unknown as ZodMiniType<T, Encoded<T>>;
 }
 
+export function fallback<T>(entry: Entry<T, Encoded<T>>, value: T): ZodMiniType<T, Encoded<T>> {
+  return zod.catch(resolve(entry), () => value);
+}
+
+export function callback<T extends (...args: never[]) => unknown>(): ZodMiniType<T, T> {
+  return zod.custom<T>((value) => typeof value === "function");
+}
+
 export function optionalNullable<T>(
   entry: Entry<T, Encoded<T>>,
 ): ZodMiniType<T | null | undefined, Encoded<T> | null | undefined> {

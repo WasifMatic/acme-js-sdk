@@ -10,7 +10,7 @@ import { UserApi } from "./resources/user-api.js";
 import { buildServers, type Servers } from "./servers.js";
 
 /**
- * This is a sample Pet Store Server based on the OpenAPI 3.0 specification. You can find out more
+ * This is a sample Pet Store Server based on the OpenAPI 3.5.0 specification. You can find out more
  * about Swagger at [https://swagger.io](https://swagger.io). In the third iteration of the pet
  * store, we've switched to the design first approach! You can now help us improve the API whether
  * it's by making changes to the definition itself or to the code. That way, with time, we can
@@ -21,7 +21,7 @@ import { buildServers, type Servers } from "./servers.js";
  * - [The source API definition for the Pet
  *   Store](https://github.com/swagger-api/swagger-petstore/blob/master/src/main/resources/openapi.yaml)
  */
-export class SwaggerPetstoreOpenApi30Client {
+export class SwaggerPetstoreOpenApi3100Client {
   readonly #rawClient: RawClient;
   readonly #servers: Servers;
   readonly #auth: AuthSchemes;
@@ -31,9 +31,13 @@ export class SwaggerPetstoreOpenApi30Client {
 
   constructor(options: ClientOptions = {}) {
     this.#rawClient = new RawClient({
-      ...buildCoreClientOptions(options),
+      ...buildCoreClientOptions(options, "SWAGGER_PETSTORE_OPEN_API3100_CLIENT_LOG"),
       defaultHeaders: [
-        { name: "User-Agent", value: "SwaggerPetstoreOpenApi30Client/1.0.26 TypeScript", schema: s.string() },
+        {
+          name: "User-Agent",
+          value: "SwaggerPetstoreOpenApi3100Client/1.0.26 TypeScript",
+          schema: s.string(),
+        },
         { name: "X-APIMatic-Lang", value: "TypeScript", schema: s.string() },
         { name: "X-APIMatic-Package-Version", value: "1.0.26", schema: s.string() },
         { name: "X-APIMatic-Gen-Version", value: "4.0.0", schema: s.string() },

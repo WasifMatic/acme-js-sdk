@@ -8,7 +8,7 @@ export type ApiResponse = {
 };
 
 export const apiResponseSchema: Schema<ApiResponse> = s.object<ApiResponse>({
-  code: s.optional(s.number()),
+  code: s.optional(s.int()),
   type: s.optional(s.string()),
   message: s.optional(s.string()),
 });

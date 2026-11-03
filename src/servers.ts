@@ -1,5 +1,6 @@
 import type { ClientOptions } from "./client-options.js";
 import type { ServerBase, UrlTemplate } from "./core/api-request.js";
+import { resolveBaseUrl } from "./core/url.js";
 import * as s from "./core/validation/index.js";
 
 export type Servers = {
@@ -14,12 +15,12 @@ const serverSchemas = {
 
 export function buildServers(options: ClientOptions): Servers {
   const base = {
-    default: defaultServer(options),
-    authServer: authServerServer(options),
+    default: resolveBaseUrl(defaultServer(options)),
+    authServer: resolveBaseUrl(authServerServer(options)),
   };
   return {
-    default: (subPath) => ({ ...base.default, subPath }),
-    authServer: (subPath) => ({ ...base.authServer, subPath }),
+    default: (subPath) => ({ baseUrl: base.default, subPath }),
+    authServer: (subPath) => ({ baseUrl: base.authServer, subPath }),
   };
 }
 

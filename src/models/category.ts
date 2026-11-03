@@ -7,6 +7,6 @@ export type Category = {
 };
 
 export const categorySchema: Schema<Category> = s.object<Category>({
-  id: s.optional(s.number()),
+  id: s.optional(s.int()),
   name: s.optional(s.string()),
 });

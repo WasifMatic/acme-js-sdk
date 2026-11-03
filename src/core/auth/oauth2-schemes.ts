@@ -33,7 +33,7 @@ export function oauth2RefreshableScheme<TCredentials>(
 }
 
 function cachedTokenScheme<TToken extends OAuthToken>(
-  acquire: (signal: AbortSignal, previous: TToken | undefined) => Promise<TToken>,
+  acquire: (signal: AbortSignal, previous?: TToken) => Promise<TToken>,
 ): AuthScheme {
   let cached: { token: TToken; expiresAt: number } | undefined;
   let inflight: Promise<TToken> | undefined;
@@ -52,7 +52,7 @@ function cachedTokenScheme<TToken extends OAuthToken>(
     async resolve(signal) {
       if (cached !== undefined && Date.now() < cached.expiresAt) return bearer(cached.token);
       inflight ??= obtainAndCacheToken(signal);
-      return bearer(await inflight);
+      return bearer(await untilAborted(inflight, signal));
     },
     hasCredentials: () => true,
     invalidate: () => {
@@ -61,11 +61,21 @@ function cachedTokenScheme<TToken extends OAuthToken>(
   };
 }
 
+function untilAborted<T>(promise: Promise<T>, signal: AbortSignal): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const onAbort = (): void => reject(signal.reason);
+    signal.addEventListener("abort", onAbort, { once: true });
+    if (signal.aborted) onAbort();
+    promise.then(resolve, reject).finally(() => signal.removeEventListener("abort", onAbort));
+  });
+}
+
 function bearer(token: OAuthToken): AuthParams {
   return header("Authorization", `Bearer ${token.accessToken}`);
 }
 
 function expiryOf(token: OAuthToken): number {
   if (token.expiresIn === undefined || token.expiresIn <= 0) return Number.POSITIVE_INFINITY;
-  return Date.now() + token.expiresIn * 1000 - EXPIRY_BUFFER_MS;
+  const lifetimeMs = token.expiresIn * 1000;
+  return Date.now() + Math.max(lifetimeMs - EXPIRY_BUFFER_MS, lifetimeMs / 2);
 }

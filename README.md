@@ -1,13 +1,13 @@
-# Swagger Petstore - OpenAPI 3.0
+# Swagger Petstore - OpenAPI 3.10.0
 
 [![Built with APIMatic][apimatic-badge]][apimatic-url] [![License: MIT][license-badge]][license-url]
 
-The Swagger Petstore - OpenAPI 3.0 SDK for TypeScript provides typed access to the [Swagger Petstore - OpenAPI 3.0 REST APIs](https://swagger.io) from Node.js and the browser.
+The Swagger Petstore - OpenAPI 3.10.0 SDK for TypeScript provides typed access to the [Swagger Petstore - OpenAPI 3.10.0 REST APIs](https://swagger.io) from Node.js and the browser.
 
 > [!TIP]
 > **Looking for a specific signature, request field, model, enum or error type?** This SDK ships a generated, machine-readable **[SDK map](sdk-map.md)** — a lookup index of the whole TypeScript surface. Consult it **before** grepping or scanning the source tree; it answers most contract questions directly and, where a source file is genuinely needed, names the exact one to open. Details under [SDK map](#sdk-map).
 
-This is a sample Pet Store Server based on the OpenAPI 3.0 specification.  You can find out more about
+This is a sample Pet Store Server based on the OpenAPI 3.5.0 specification.  You can find out more about
 Swagger at [https://swagger.io](https://swagger.io). In the third iteration of the pet store, we've switched to the design first approach!
 You can now help us improve the API whether it's by making changes to the definition itself or to the code.
 That way, with time, we can improve the API in general, and expose some of the new features in OAS3.
@@ -20,7 +20,13 @@ Some useful links:
 
 ## Installation
 
-The SDK compiles to `dist/` before it can be referenced — run its `build` script once in the SDK folder, then add it to your project by path:
+To add the SDK to your project from npm:
+
+```bash
+npm install automated-package-publishing
+```
+
+To install from the SDK source instead, compile it to `dist/` — run its `build` script once in the SDK folder — then add it to your project by path:
 
 ```bash
 npm install <path-to-sdk>
@@ -33,24 +39,24 @@ npm install <path-to-sdk>
 Create one client and reuse it. Configure its behaviour through [ClientOptions](src/client-options.ts).
 
 ```ts
-import { SwaggerPetstoreOpenApi30Client } from "swagger-petstore-open-api-3-0";
+import { SwaggerPetstoreOpenApi3100Client } from "automated-package-publishing";
 
-const client = new SwaggerPetstoreOpenApi30Client({
+const client = new SwaggerPetstoreOpenApi3100Client({
   petstoreAuth: "YOUR_API_KEY",
   apiKey: "YOUR_API_KEY",
 });
 ```
 
-Nothing in `ClientOptions` is required — `new SwaggerPetstoreOpenApi30Client()` compiles — and each option left out falls back to its default. This API declares one environment, so there is no environment to select and no host to state at the construction site.
+Nothing in `ClientOptions` is required — `new SwaggerPetstoreOpenApi3100Client()` compiles — and each option left out falls back to its default. This API declares one environment, so there is no environment to select and no host to state at the construction site.
 
 ### From CommonJS
 
 The package ships both dialects from a single entry, so `require` works with full types. In a TypeScript CommonJS file use the `import ... = require(...)` form — a plain destructuring `require` runs fine but gives you `any`.
 
 ```ts
-import sdk = require("swagger-petstore-open-api-3-0");
+import sdk = require("automated-package-publishing");
 
-const client = new sdk.SwaggerPetstoreOpenApi30Client({
+const client = new sdk.SwaggerPetstoreOpenApi3100Client({
   petstoreAuth: "YOUR_API_KEY",
   apiKey: "YOUR_API_KEY",
 });
@@ -83,7 +89,7 @@ The map and the [API reference](api-reference.md) answer different questions, an
 
 | Use | For |
 | --- | --- |
-| **[`sdk-map.md`](sdk-map.md) + [`map/operations/`](map/operations/pet-api.md)** | Traversing the SDK and working out its surface — locating the operation you need (this SDK exposes **19 operations**), its exact signature, which credential it sends, which channel every request field travels on, which error type it rejects with and how to read it, and the file behind any type. This is the index to consume the SDK from, and the one to reach for first. |
+| **[`sdk-map.md`](sdk-map.md) + [`map/operations/`](map/operations/pet-api.md)** | Traversing the SDK and working out its surface — locating the operation you need (this SDK exposes **22 operations**), its exact signature, which credential it sends, which channel every request field travels on, which error type it rejects with and how to read it, and the file behind any type. This is the index to consume the SDK from, and the one to reach for first. |
 | **[`api-reference.md`](api-reference.md)** | Usage guidance for a single operation once you know which one you want — a code sample for each of the two call forms (awaiting it, and the non-throwing `.asApiResult()`), per-parameter descriptions, and the success and error types it resolves or rejects with. |
 
 ---

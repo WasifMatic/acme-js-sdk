@@ -1,7 +1,7 @@
 import type { TokenProvider } from "./core/auth/credentials.js";
 import type { CoreClientOptions } from "./core/client-options.js";
 
-export type ClientOptions = SdkClientOptions & Partial<CoreClientOptions>;
+export type ClientOptions = SdkClientOptions & CoreClientOptions;
 
 type SdkClientOptions = ServerOptions & {
   readonly petstoreAuth?: TokenProvider | undefined;

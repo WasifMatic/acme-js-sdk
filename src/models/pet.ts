@@ -15,7 +15,7 @@ export type Pet = {
 };
 
 export const petSchema: Schema<Pet> = s.object<Pet>({
-  id: s.optional(s.number()),
+  id: s.optional(s.int()),
   name: s.string(),
   category: s.optional(s.lazy(() => categorySchema)),
   photoUrls: s.array(s.string()),

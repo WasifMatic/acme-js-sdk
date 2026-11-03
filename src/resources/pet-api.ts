@@ -1,10 +1,11 @@
 import type { AuthSchemes } from "../auth-schemes.js";
-import { ApiError, type Declared, type ErrorDecoders, type ErrorPayload } from "../core/api-error.js";
+import { ApiError, type Declared, type Undeclared } from "../core/api-error.js";
 import type { ApiPromise } from "../core/api-promise.js";
 import type { RequestOptions } from "../core/api-request.js";
 import { anyAuth } from "../core/auth/schemes.js";
 import type { FileInput } from "../core/binary.js";
 import type { RawClient } from "../core/raw-client.js";
+import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import { apiResponseSchema, type ApiResponse } from "../models/api-response.js";
@@ -39,7 +40,7 @@ export class PetApi {
    * @throws {@link PetApi.AddPetError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi30Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -47,15 +48,17 @@ export class PetApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        url: this.#servers.default("/pet"),
+        urlTemplate: this.#servers.default("/pet"),
         auth: this.#auth.petstoreAuth,
+        pathParams: [],
+        query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: {
           kind: "formUrlEncoded",
           value: [
             { name: "name", value: request.name, schema: s.string() },
             { name: "photoUrls", value: request.photoUrls, schema: s.array(s.string()) },
-            { name: "id", value: request.id, schema: s.optional(s.number()) },
+            { name: "id", value: request.id, schema: s.optional(s.int()) },
             { name: "category", value: request.category, schema: s.optional(s.lazy(() => categorySchema)) },
             { name: "tags", value: request.tags, schema: s.optional(s.array(s.lazy(() => tagSchema))) },
             { name: "status", value: request.status, schema: s.optional(s.lazy(() => petStatusSchema)) },
@@ -81,7 +84,7 @@ export class PetApi {
    * @throws {@link PetApi.DeletePetError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi30Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -92,9 +95,10 @@ export class PetApi {
     return this.#rawClient.execute(
       {
         method: "DELETE",
-        url: this.#servers.default("/pet/{petId}"),
+        urlTemplate: this.#servers.default("/pet/{petId}"),
         auth: this.#auth.petstoreAuth,
-        pathParams: [{ name: "petId", value: request.petId, schema: s.number() }],
+        pathParams: [{ name: "petId", value: request.petId, schema: s.int() }],
+        query: [],
         headers: [
           { name: "api_key", value: request.apiKey, schema: s.optional(s.string()) },
           { name: "Idempotency-Key", value: uuid(), schema: s.string() },
@@ -120,20 +124,22 @@ export class PetApi {
    * @throws {@link PetApi.FindPetsByStatusError} when the API answers with an error status — narrow
    * on `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi30Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
   findPetsByStatus(
-    request: PetApi.FindPetsByStatusRequest,
+    request: PetApi.FindPetsByStatusRequest = {},
     options?: RequestOptions,
   ): ApiPromise<Pet[], PetApi.FindPetsByStatusError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/pet/findByStatus"),
+        urlTemplate: this.#servers.default("/pet/findByStatus"),
         auth: this.#auth.petstoreAuth,
+        pathParams: [],
         query: [{ name: "status", value: request.status, schema: s.optional(s.lazy(() => petStatusSchema)) }],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -155,20 +161,22 @@ export class PetApi {
    * @throws {@link PetApi.FindPetsByTagsError} when the API answers with an error status — narrow
    * on `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi30Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
   findPetsByTags(
-    request: PetApi.FindPetsByTagsRequest,
+    request: PetApi.FindPetsByTagsRequest = {},
     options?: RequestOptions,
   ): ApiPromise<Pet[], PetApi.FindPetsByTagsError> {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/pet/findByTags"),
+        urlTemplate: this.#servers.default("/pet/findByTags"),
         auth: this.#auth.petstoreAuth,
+        pathParams: [],
         query: [{ name: "tags", value: request.tags, schema: s.optional(s.array(s.string())) }],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -190,7 +198,7 @@ export class PetApi {
    * @throws {@link PetApi.GetPetByIdError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi30Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -201,9 +209,11 @@ export class PetApi {
     return this.#rawClient.execute(
       {
         method: "GET",
-        url: this.#servers.default("/pet/{petId}"),
+        urlTemplate: this.#servers.default("/pet/{petId}"),
         auth: anyAuth(this.#auth.apiKey, this.#auth.petstoreAuth),
-        pathParams: [{ name: "petId", value: request.petId, schema: s.number() }],
+        pathParams: [{ name: "petId", value: request.petId, schema: s.int() }],
+        query: [],
+        headers: [],
         body: { kind: "empty" },
       },
       {
@@ -225,7 +235,7 @@ export class PetApi {
    * @throws {@link PetApi.UpdatePetError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi30Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -236,15 +246,17 @@ export class PetApi {
     return this.#rawClient.execute(
       {
         method: "PUT",
-        url: this.#servers.default("/pet"),
+        urlTemplate: this.#servers.default("/pet"),
         auth: this.#auth.petstoreAuth,
+        pathParams: [],
+        query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
         body: {
           kind: "formUrlEncoded",
           value: [
             { name: "name", value: request.name, schema: s.string() },
             { name: "photoUrls", value: request.photoUrls, schema: s.array(s.string()) },
-            { name: "id", value: request.id, schema: s.optional(s.number()) },
+            { name: "id", value: request.id, schema: s.optional(s.int()) },
             { name: "category", value: request.category, schema: s.optional(s.lazy(() => categorySchema)) },
             { name: "tags", value: request.tags, schema: s.optional(s.array(s.lazy(() => tagSchema))) },
             { name: "status", value: request.status, schema: s.optional(s.lazy(() => petStatusSchema)) },
@@ -270,7 +282,7 @@ export class PetApi {
    * @throws {@link PetApi.UpdatePetWithFormError} when the API answers with an error status —
    * narrow on `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi30Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -281,9 +293,9 @@ export class PetApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        url: this.#servers.default("/pet/{petId}"),
+        urlTemplate: this.#servers.default("/pet/{petId}"),
         auth: this.#auth.petstoreAuth,
-        pathParams: [{ name: "petId", value: request.petId, schema: s.number() }],
+        pathParams: [{ name: "petId", value: request.petId, schema: s.int() }],
         query: [
           { name: "name", value: request.name, schema: s.optional(s.string()) },
           { name: "status", value: request.status, schema: s.optional(s.string()) },
@@ -310,7 +322,7 @@ export class PetApi {
    * @throws {@link PetApi.UploadFileError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi30Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -321,9 +333,9 @@ export class PetApi {
     return this.#rawClient.execute(
       {
         method: "POST",
-        url: this.#servers.default("/pet/{petId}/uploadImage"),
+        urlTemplate: this.#servers.default("/pet/{petId}/uploadImage"),
         auth: this.#auth.petstoreAuth,
-        pathParams: [{ name: "petId", value: request.petId, schema: s.number() }],
+        pathParams: [{ name: "petId", value: request.petId, schema: s.int() }],
         query: [
           { name: "additionalMetadata", value: request.additionalMetadata, schema: s.optional(s.string()) },
         ],
@@ -351,14 +363,11 @@ export namespace PetApi {
   };
 
   export class AddPetError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"error400", undefined> | Declared<"error422", undefined> | Declared<"errorDefault", undefined>
-    >;
+    declare readonly payload: Declared<"error400", undefined> | Declared<"error422", undefined> | Undeclared;
 
     static readonly errors: ErrorDecoders<AddPetError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
       { on: 422, kind: "error422", decode: { kind: "empty" } },
-      { on: "default", kind: "errorDefault", decode: { kind: "empty" } },
     ];
   }
 
@@ -369,13 +378,10 @@ export namespace PetApi {
   };
 
   export class DeletePetError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"error400", undefined> | Declared<"errorDefault", undefined>
-    >;
+    declare readonly payload: Declared<"error400", undefined> | Undeclared;
 
     static readonly errors: ErrorDecoders<DeletePetError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
-      { on: "default", kind: "errorDefault", decode: { kind: "empty" } },
     ];
   }
 
@@ -385,13 +391,10 @@ export namespace PetApi {
   };
 
   export class FindPetsByStatusError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"error400", undefined> | Declared<"errorDefault", undefined>
-    >;
+    declare readonly payload: Declared<"error400", undefined> | Undeclared;
 
     static readonly errors: ErrorDecoders<FindPetsByStatusError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
-      { on: "default", kind: "errorDefault", decode: { kind: "empty" } },
     ];
   }
 
@@ -401,13 +404,10 @@ export namespace PetApi {
   };
 
   export class FindPetsByTagsError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"error400", undefined> | Declared<"errorDefault", undefined>
-    >;
+    declare readonly payload: Declared<"error400", undefined> | Undeclared;
 
     static readonly errors: ErrorDecoders<FindPetsByTagsError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
-      { on: "default", kind: "errorDefault", decode: { kind: "empty" } },
     ];
   }
 
@@ -417,14 +417,11 @@ export namespace PetApi {
   };
 
   export class GetPetByIdError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"error400", undefined> | Declared<"error404", undefined> | Declared<"errorDefault", undefined>
-    >;
+    declare readonly payload: Declared<"error400", undefined> | Declared<"error404", undefined> | Undeclared;
 
     static readonly errors: ErrorDecoders<GetPetByIdError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
       { on: 404, kind: "error404", decode: { kind: "empty" } },
-      { on: "default", kind: "errorDefault", decode: { kind: "empty" } },
     ];
   }
 
@@ -439,18 +436,16 @@ export namespace PetApi {
   };
 
   export class UpdatePetError extends ApiError {
-    declare readonly payload: ErrorPayload<
+    declare readonly payload:
       | Declared<"error400", undefined>
       | Declared<"error404", undefined>
       | Declared<"error422", undefined>
-      | Declared<"errorDefault", undefined>
-    >;
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdatePetError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
       { on: 404, kind: "error404", decode: { kind: "empty" } },
       { on: 422, kind: "error422", decode: { kind: "empty" } },
-      { on: "default", kind: "errorDefault", decode: { kind: "empty" } },
     ];
   }
 
@@ -464,13 +459,10 @@ export namespace PetApi {
   };
 
   export class UpdatePetWithFormError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"error400", undefined> | Declared<"errorDefault", undefined>
-    >;
+    declare readonly payload: Declared<"error400", undefined> | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdatePetWithFormError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
-      { on: "default", kind: "errorDefault", decode: { kind: "empty" } },
     ];
   }
 
@@ -483,14 +475,11 @@ export namespace PetApi {
   };
 
   export class UploadFileError extends ApiError {
-    declare readonly payload: ErrorPayload<
-      Declared<"error400", undefined> | Declared<"error404", undefined> | Declared<"errorDefault", undefined>
-    >;
+    declare readonly payload: Declared<"error400", undefined> | Declared<"error404", undefined> | Undeclared;
 
     static readonly errors: ErrorDecoders<UploadFileError> = [
       { on: 400, kind: "error400", decode: { kind: "empty" } },
       { on: 404, kind: "error404", decode: { kind: "empty" } },
-      { on: "default", kind: "errorDefault", decode: { kind: "empty" } },
     ];
   }
 }

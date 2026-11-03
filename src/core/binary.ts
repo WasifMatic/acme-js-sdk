@@ -1,6 +1,5 @@
-import { ConnectionError, CoreError, DecodeError } from "./errors.js";
+import { CoreError, DecodeError } from "./errors.js";
 import type { HttpMethod } from "./api-request.js";
-import type { RequestDeadline } from "./deadline.js";
 import type { BinaryResponseDecoder } from "./response-decoder.js";
 
 /**
@@ -88,14 +87,14 @@ export type BinaryErrorContent = {
  * The body arrives as an unread `ReadableStream` and is handled the way any web stream is: buffer
  * it with `new Response(file.stream)` and one of `bytes()`, `text()` or `blob()`, read it chunk by
  * chunk with a reader or `for await`, or release it unread with `file.stream.cancel()`. Once a
- * reader holds the lock, cancel through the reader instead. Until the stream closes, errors or is
- * cancelled the request's timeout stays armed, and a timeout, abort or dropped connection surfaces
- * as an error on the stream — the same one the promise would have rejected with.
+ * reader holds the lock, cancel through the reader instead. The stream is the response body
+ * itself, so an abort or a dropped connection surfaces on it as the platform reports it: an abort
+ * as the signal's `reason` when `fetch` ties the body to the signal, a dropped connection as the
+ * platform's own error.
  */
 export type BinaryContent = {
   /**
-   * The body, unread — a web `ReadableStream` whose lifetime, and the request's deadline, are
-   * yours.
+   * The body, unread — a web `ReadableStream` whose lifetime is yours.
    */
   readonly stream: ReadableStream<Uint8Array<ArrayBuffer>>;
 
@@ -112,38 +111,23 @@ export type BinaryContent = {
   readonly fileName: string | undefined;
 };
 
-export function readBinary(
-  decoder: BinaryResponseDecoder,
-  response: Response,
-  deadline: RequestDeadline,
-  method: HttpMethod,
-  uri: string,
-): BinaryContent {
+export function readBinary(decoder: BinaryResponseDecoder, response: Response): BinaryContent {
   const contentType = response.headers.get("content-type") ?? decoder.contentType;
   const fileName = parseFileName(response.headers.get("content-disposition"));
-
-  const source = response.body;
-  if (source === null) return { stream: emptyStream(), contentType, fileName };
-
-  const reader = source.getReader();
-  const stop = deadline.transfer();
-  return {
-    stream: guardStream(reader, deadline.signal, stop, method, uri),
-    contentType,
-    fileName,
-  };
+  return { stream: response.body ?? emptyStream(), contentType, fileName };
 }
 
 export async function readBinaryError(
   response: Response,
   method: HttpMethod,
   uri: string,
+  signal: AbortSignal,
 ): Promise<BinaryErrorContent> {
   let buffer: ArrayBuffer;
   try {
     buffer = await response.arrayBuffer();
   } catch (err) {
-    if (err instanceof CoreError) throw err;
+    if (err instanceof CoreError || (signal.aborted && err === signal.reason)) throw err;
     throw new DecodeError(`${method} ${uri} failed: Response body could not be read.`, {
       cause: err,
       method,
@@ -209,63 +193,6 @@ export function parseFileName(disposition: string | null): string | undefined {
   const token = TOKEN_FILENAME.exec(disposition);
   const value = (token?.[1] ?? "").trim();
   return value === "" ? undefined : value;
-}
-
-function guardStream(
-  reader: ReadableStreamDefaultReader<Uint8Array<ArrayBuffer>>,
-  signal: AbortSignal,
-  stop: () => void,
-  method: HttpMethod,
-  uri: string,
-): ReadableStream<Uint8Array<ArrayBuffer>> {
-  let sink: ReadableStreamDefaultController<Uint8Array<ArrayBuffer>> | undefined;
-  let settled = false;
-
-  const settle = (): boolean => {
-    if (settled) return false;
-    settled = true;
-    stop();
-    return true;
-  };
-
-  const onAbort = (): void => {
-    if (!settle()) return;
-    sink?.error(signal.reason);
-    void reader.cancel(signal.reason).catch(() => {});
-  };
-
-  signal.addEventListener("abort", onAbort, { once: true });
-
-  return new ReadableStream<Uint8Array<ArrayBuffer>>({
-    start: (controller) => {
-      sink = controller;
-      if (signal.aborted) onAbort();
-    },
-    pull: async (controller) => {
-      try {
-        const { done, value } = await reader.read();
-        if (done) {
-          if (settle()) controller.close();
-          return;
-        }
-        controller.enqueue(value);
-      } catch (err) {
-        if (settle()) controller.error(readFailure(err, method, uri));
-      }
-    },
-    cancel: async (reason) => {
-      settle();
-      await reader.cancel(reason).catch(() => {});
-    },
-  });
-}
-
-function readFailure(reason: unknown, method: HttpMethod, uri: string): ConnectionError {
-  return new ConnectionError(`${method} ${uri} failed: Response body could not be read.`, {
-    cause: reason,
-    method,
-    uri,
-  });
 }
 
 function emptyStream(): ReadableStream<Uint8Array<ArrayBuffer>> {

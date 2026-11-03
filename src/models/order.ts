@@ -13,9 +13,9 @@ export type Order = {
 };
 
 export const orderSchema: Schema<Order> = s.object<Order>({
-  id: s.optional(s.number()),
-  petId: s.optional(s.number()),
-  quantity: s.optional(s.number()),
+  id: s.optional(s.int()),
+  petId: s.optional(s.int()),
+  quantity: s.optional(s.int()),
   shipDate: s.optional(s.dateTime()),
   status: s.optional(s.lazy(() => orderStatusSchema)),
   complete: s.optional(s.boolean()),
