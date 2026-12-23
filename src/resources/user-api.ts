@@ -31,7 +31,7 @@ export class UserApi {
    *
    * @throws {@link ApiError} when the API answers with an error status
    *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi310Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -76,7 +76,7 @@ export class UserApi {
    *
    * @throws {@link ApiError} when the API answers with an error status
    *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi310Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -113,7 +113,7 @@ export class UserApi {
    * @throws {@link UserApi.DeleteUserError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi310Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -150,7 +150,7 @@ export class UserApi {
    * @throws {@link UserApi.GetUserByNameError} when the API answers with an error status — narrow
    * on `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi310Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -187,14 +187,14 @@ export class UserApi {
    * @throws {@link UserApi.LoginUserError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi310Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
   loginUser(
     request: UserApi.LoginUserRequest = {},
     options?: RequestOptions,
-  ): ApiPromise<undefined, UserApi.LoginUserError> {
+  ): ApiPromise<string, UserApi.LoginUserError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -209,7 +209,7 @@ export class UserApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "empty" },
+        success: { kind: "json", schema: s.string() },
         errorFactory: UserApi.LoginUserError,
       },
       options,
@@ -226,7 +226,7 @@ export class UserApi {
    *
    * @throws {@link ApiError} when the API answers with an error status
    *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi310Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -260,7 +260,7 @@ export class UserApi {
    * @throws {@link UserApi.UpdateUserError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi310Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */

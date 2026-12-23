@@ -14,7 +14,7 @@ Accessor: `client.userApi` · Source: `src/resources/user-api.ts` · 7 operation
 - **Request body**: `application/x-www-form-urlencoded;charset=UTF-8` — every field marked `form`
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `User`
-- **Error**: `SwaggerPetstoreOpenApi3100Error` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
+- **Error**: `SwaggerPetstoreOpenApi310Error` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `UserApi.CreateUserRequest` (8):
 
@@ -41,7 +41,7 @@ Accessor: `client.userApi` · Source: `src/resources/user-api.ts` · 7 operation
 - **Request body**: `application/json` — the `body` field, a bare top-level JSON array. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `User`
-- **Error**: `SwaggerPetstoreOpenApi3100Error` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
+- **Error**: `SwaggerPetstoreOpenApi310Error` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `UserApi.CreateUsersWithListInputRequest` (1):
 
@@ -61,7 +61,7 @@ Accessor: `client.userApi` · Source: `src/resources/user-api.ts` · 7 operation
 - **Request body**: none — no `Content-Type` header is sent
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `undefined` — the operation resolves to nothing
-- **Error**: `SwaggerPetstoreOpenApi3100Error` with `kind: "api"`, an instance of `UserApi.DeleteUserError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `SwaggerPetstoreOpenApi310Error` with `kind: "api"`, an instance of `UserApi.DeleteUserError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error400"` [400] no body · `"error404"` [404] no body · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `UserApi.DeleteUserRequest` (1):
@@ -77,7 +77,7 @@ Accessor: `client.userApi` · Source: `src/resources/user-api.ts` · 7 operation
 - **Auth**: none — public; no credential is sent
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `User`
-- **Error**: `SwaggerPetstoreOpenApi3100Error` with `kind: "api"`, an instance of `UserApi.GetUserByNameError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `SwaggerPetstoreOpenApi310Error` with `kind: "api"`, an instance of `UserApi.GetUserByNameError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error400"` [400] no body · `"error404"` [404] no body · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `UserApi.GetUserByNameRequest` (1):
@@ -92,12 +92,12 @@ Accessor: `client.userApi` · Source: `src/resources/user-api.ts` · 7 operation
 
 ### loginUser
 
-- **Signature**: `loginUser(request?: UserApi.LoginUserRequest, options?: RequestOptions): ApiPromise<undefined, UserApi.LoginUserError>`
+- **Signature**: `loginUser(request?: UserApi.LoginUserRequest, options?: RequestOptions): ApiPromise<string, UserApi.LoginUserError>`
 - **Wire**: `GET /user/login`
 - **Auth**: none — public; no credential is sent
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `undefined` — the operation resolves to nothing
-- **Error**: `SwaggerPetstoreOpenApi3100Error` with `kind: "api"`, an instance of `UserApi.LoginUserError` — **typed arms**, narrowed on `err.payload.kind`
+- **Returns**: `string` — a bare `application/json` string; the success type *is* the string
+- **Error**: `SwaggerPetstoreOpenApi310Error` with `kind: "api"`, an instance of `UserApi.LoginUserError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error400"` [400] no body · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `UserApi.LoginUserRequest` (2):
@@ -114,7 +114,7 @@ Accessor: `client.userApi` · Source: `src/resources/user-api.ts` · 7 operation
 - **Auth**: none — public; no credential is sent
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `undefined` — the operation resolves to nothing
-- **Error**: `SwaggerPetstoreOpenApi3100Error` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
+- **Error**: `SwaggerPetstoreOpenApi310Error` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 ### updateUser
 
@@ -124,7 +124,7 @@ Accessor: `client.userApi` · Source: `src/resources/user-api.ts` · 7 operation
 - **Request body**: `application/x-www-form-urlencoded;charset=UTF-8` — every field marked `form`
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `undefined` — the operation resolves to nothing
-- **Error**: `SwaggerPetstoreOpenApi3100Error` with `kind: "api"`, an instance of `UserApi.UpdateUserError` — **typed arms**, narrowed on `err.payload.kind`
+- **Error**: `SwaggerPetstoreOpenApi310Error` with `kind: "api"`, an instance of `UserApi.UpdateUserError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error400"` [400] no body · `"error404"` [404] no body · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `UserApi.UpdateUserRequest` (9):

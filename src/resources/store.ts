@@ -9,8 +9,6 @@ import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import { orderStatusSchema, type OrderStatus } from "../models/order-status.js";
 import { orderSchema, type Order } from "../models/order.js";
-import { storeAnnouncementSchema, type StoreAnnouncement } from "../models/store-announcement.js";
-import { storeStatusSchema, type StoreStatus } from "../models/store-status.js";
 import type { Servers } from "../servers.js";
 
 /**
@@ -28,39 +26,6 @@ export class Store {
   }
 
   /**
-   * Get archived orders
-   *
-   * @remarks
-   * Returns orders that have been archived by the store
-   *
-   * @returns successful operation
-   *
-   * @throws {@link ApiError} when the API answers with an error status
-   *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
-   * connection failure, a timeout, a body that would not decode, a value that would not encode, or
-   * a credential that could not be obtained
-   */
-  archivedOrders(options?: RequestOptions): ApiPromise<Order[], ApiError> {
-    return this.#rawClient.execute(
-      {
-        method: "GET",
-        urlTemplate: this.#servers.default("/store/archivedOrders"),
-        auth: noneAuth,
-        pathParams: [],
-        query: [],
-        headers: [],
-        body: { kind: "empty" },
-      },
-      {
-        success: { kind: "json", schema: s.array(s.lazy(() => orderSchema)) },
-        errorFactory: ApiError,
-      },
-      options,
-    );
-  }
-
-  /**
    * Delete purchase order by identifier.
    *
    * @remarks
@@ -72,7 +37,7 @@ export class Store {
    * @throws {@link Store.DeleteOrderError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi310Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -108,7 +73,7 @@ export class Store {
    *
    * @throws {@link ApiError} when the API answers with an error status
    *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi310Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -143,7 +108,7 @@ export class Store {
    * @throws {@link Store.GetOrderByIdError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi310Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -170,72 +135,6 @@ export class Store {
   }
 
   /**
-   * Get store announcements
-   *
-   * @remarks
-   * Returns the latest announcements published by the store
-   *
-   * @returns successful operation
-   *
-   * @throws {@link ApiError} when the API answers with an error status
-   *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
-   * connection failure, a timeout, a body that would not decode, a value that would not encode, or
-   * a credential that could not be obtained
-   */
-  getStoreAnnouncements(options?: RequestOptions): ApiPromise<StoreAnnouncement, ApiError> {
-    return this.#rawClient.execute(
-      {
-        method: "GET",
-        urlTemplate: this.#servers.default("/store/announcements"),
-        auth: noneAuth,
-        pathParams: [],
-        query: [],
-        headers: [],
-        body: { kind: "empty" },
-      },
-      {
-        success: { kind: "json", schema: storeAnnouncementSchema },
-        errorFactory: ApiError,
-      },
-      options,
-    );
-  }
-
-  /**
-   * Get store status
-   *
-   * @remarks
-   * Returns the current operational status of the store
-   *
-   * @returns successful operation
-   *
-   * @throws {@link ApiError} when the API answers with an error status
-   *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
-   * connection failure, a timeout, a body that would not decode, a value that would not encode, or
-   * a credential that could not be obtained
-   */
-  getStoreStatus(options?: RequestOptions): ApiPromise<StoreStatus, ApiError> {
-    return this.#rawClient.execute(
-      {
-        method: "GET",
-        urlTemplate: this.#servers.default("/store/status"),
-        auth: noneAuth,
-        pathParams: [],
-        query: [],
-        headers: [],
-        body: { kind: "empty" },
-      },
-      {
-        success: { kind: "json", schema: storeStatusSchema },
-        errorFactory: ApiError,
-      },
-      options,
-    );
-  }
-
-  /**
    * Place an order for a pet.
    *
    * @remarks
@@ -246,7 +145,7 @@ export class Store {
    * @throws {@link Store.PlaceOrderError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi310Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */

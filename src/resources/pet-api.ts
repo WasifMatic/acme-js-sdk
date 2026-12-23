@@ -40,7 +40,7 @@ export class PetApi {
    * @throws {@link PetApi.AddPetError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi310Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -84,7 +84,7 @@ export class PetApi {
    * @throws {@link PetApi.DeletePetError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi310Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -124,7 +124,7 @@ export class PetApi {
    * @throws {@link PetApi.FindPetsByStatusError} when the API answers with an error status — narrow
    * on `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi310Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -161,7 +161,7 @@ export class PetApi {
    * @throws {@link PetApi.FindPetsByTagsError} when the API answers with an error status — narrow
    * on `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi310Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -198,7 +198,7 @@ export class PetApi {
    * @throws {@link PetApi.GetPetByIdError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi310Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -235,7 +235,7 @@ export class PetApi {
    * @throws {@link PetApi.UpdatePetError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi310Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -282,7 +282,7 @@ export class PetApi {
    * @throws {@link PetApi.UpdatePetWithFormError} when the API answers with an error status —
    * narrow on `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi310Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
@@ -322,7 +322,7 @@ export class PetApi {
    * @throws {@link PetApi.UploadFileError} when the API answers with an error status — narrow on
    * `err.payload.kind`
    *
-   * @throws {@link SwaggerPetstoreOpenApi3100Error} when no usable response was produced: a
+   * @throws {@link SwaggerPetstoreOpenApi310Error} when no usable response was produced: a
    * connection failure, a timeout, a body that would not decode, a value that would not encode, or
    * a credential that could not be obtained
    */
