@@ -1,26 +1,21 @@
 {
+  "include": ["src", "types"],
   "compilerOptions": {
-    "target": "ES2022",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "lib": ["ES2022"],
-    "types": ["node"],
-
-    "strict": true,
-    "exactOptionalPropertyTypes": true,
-    "noUncheckedIndexedAccess": true,
-    "noFallthroughCasesInSwitch": true,
-    "noImplicitOverride": true,
-
-    "isolatedModules": true,
-    "verbatimModuleSyntax": true,
-    "forceConsistentCasingInFileNames": true,
-
+    "module": "esnext",
+    "lib": ["esnext"],
+    "skipLibCheck": true,
+    "importHelpers": true,
     "declaration": true,
     "sourceMap": true,
-    "stripInternal": true,
-    "skipLibCheck": true,
-    "noEmit": true
-  },
-  "include": ["src"]
+    "rootDir": "./src",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "moduleResolution": "node",
+    "target": "ES2017", 
+    "jsx": "react",
+    "esModuleInterop": true
+  }
 }

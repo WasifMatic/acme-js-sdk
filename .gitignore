@@ -1,8 +1,5 @@
-node_modules/
-dist/
-.tshy/
-.tshy-build/
-*.tsbuildinfo
 *.log
-.env
 .DS_Store
+node_modules
+dist
+coverage
