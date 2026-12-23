@@ -20,10 +20,10 @@ Find out more about Swagger: [https://swagger.io](https://swagger.io)
 Run the following command from your project directory to install the package from npm:
 
 ```bash
-npm install automated-package-publishing@4.0.6
+npm install automated-package-publishing@4.0.7
 ```
 
-For additional package details, see the [Npm page for the automated-package-publishing@4.0.6 npm](https://www.npmjs.com/package/automated-package-publishing/v/4.0.6).
+For additional package details, see the [Npm page for the automated-package-publishing@4.0.7 npm](https://www.npmjs.com/package/automated-package-publishing/v/4.0.7).
 
 ## Initialize the API Client
 
